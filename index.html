@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dementia Deserves Better — Advocacy · dementiadeservesbetter.org</title>
+  <!-- Deployment note: publish at dementiadeservesbetter.org -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night:      #080f1e;
+      --ink:        #1a1a2e;
+      --teal-deep:  #123a35;
+      --teal:       #1e6b5e;
+      --teal-mid:   #2a8a7a;
+      --gold:       #c8964a;
+      --gold-light: #ddb870;
+      --cream:      #f0ede6;
+      --warm-white: #faf8f4;
+      --red:        #b84040;
+      --red-light:  #e05050;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--warm-white);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(8,15,30,0.92);
+      backdrop-filter: blur(8px);
+      padding: 14px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(200,150,74,0.12);
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--cream);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+    .nav-brand span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      background: var(--red) !important;
+      color: white !important;
+      padding: 8px 20px;
+      font-size: 11px !important;
+      transition: opacity 0.2s !important;
+    }
+    .nav-cta:hover { opacity: 0.85 !important; color: white !important; }
+
+    @media (max-width:640px) {
+      nav { padding: 14px 24px; }
+      .nav-links { gap: 16px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: var(--teal-deep);
+      display: flex;
+      align-items: flex-end;
+      padding: 160px 64px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(200,150,74,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 10% 90%, rgba(42,138,122,0.15) 0%, transparent 50%);
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 820px; }
+
+    .hero-kicker {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(44px, 7vw, 88px);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--cream);
+      margin-bottom: 36px;
+    }
+    .hero-headline strong {
+      font-weight: 600;
+      color: white;
+    }
+
+    .hero-sub {
+      font-size: clamp(15px, 1.8vw, 18px);
+      font-weight: 300;
+      line-height: 1.85;
+      color: rgba(240,237,230,0.65);
+      max-width: 600px;
+      margin-bottom: 52px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      padding: 14px 40px;
+      font-size: 12px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+
+    .btn-ghost {
+      display: inline-block;
+      border: 1px solid rgba(200,150,74,0.4);
+      color: var(--gold-light);
+      padding: 14px 40px;
+      font-size: 12px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover {
+      background: rgba(200,150,74,0.1);
+      border-color: var(--gold-light);
+    }
+
+    /* ─── FOUNDING FACT BAND ─── */
+    .fact-band {
+      background: var(--red);
+      padding: 28px 64px;
+    }
+
+    .fact-band-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .fact-band p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-style: italic;
+      color: white;
+      line-height: 1.5;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .fact-band-source {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.65);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ─── ORIGIN ─── */
+    .origin {
+      background: var(--warm-white);
+      padding: 110px 64px;
+    }
+
+    .origin-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    @media (max-width:700px) {
+      .origin-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero, .origin, .tools-section, .know-before { padding-left: 28px; padding-right: 28px; }
+      .fact-band { padding-left: 28px; padding-right: 28px; }
+    }
+
+    .origin-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 4.5vw, 48px);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 28px;
+      color: var(--ink);
+    }
+
+    .origin-text p {
+      font-size: 16px;
+      line-height: 1.9;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .origin-text p strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .origin-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--teal-mid);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      border-bottom: 1px solid var(--teal-mid);
+      padding-bottom: 2px;
+    }
+
+    .origin-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .stat-block {
+      padding: 36px 0;
+      border-bottom: 1px solid rgba(26,26,46,0.1);
+    }
+    .stat-block:last-child { border-bottom: none; }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(44px, 6vw, 64px);
+      font-weight: 300;
+      line-height: 1;
+      color: var(--teal-mid);
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-desc {
+      font-size: 13px;
+      color: #777;
+      line-height: 1.6;
+    }
+
+    /* ─── TOOLS SECTION ─── */
+    .tools-section {
+      background: var(--ink);
+      padding: 110px 64px;
+    }
+
+    .tools-header {
+      max-width: 600px;
+      margin-bottom: 72px;
+    }
+
+    .tools-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 5vw, 52px);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .tools-header p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: rgba(240,237,230,0.55);
+    }
+
+    .tools-grid {
+      max-width: 1020px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+
+    @media (max-width:760px) {
+      .tools-grid { grid-template-columns: 1fr; }
+    }
+
+    .tool-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(200,150,74,0.1);
+      padding: 40px 32px;
+      transition: border-color 0.2s;
+    }
+    .tool-card:hover { border-color: rgba(200,150,74,0.3); }
+
+    .tool-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .tool-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    .tool-card p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: rgba(240,237,230,0.5);
+      margin-bottom: 24px;
+    }
+
+    .tool-download {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(200,150,74,0.35);
+      padding-bottom: 2px;
+    }
+
+    /* ─── KNOW BEFORE YOU ADMIT ─── */
+    .know-before {
+      background: var(--cream);
+      padding: 110px 64px;
+    }
+
+    .know-before-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .know-before h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 5vw, 52px);
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .know-before .kicker {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 16px;
+    }
+
+    .know-before > .know-before-inner > p {
+      font-size: 17px;
+      line-height: 1.85;
+      color: #505060;
+      max-width: 640px;
+      margin-bottom: 64px;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+
+    @media (max-width:640px) {
+      .checklist-grid { grid-template-columns: 1fr; }
+    }
+
+    .checklist-block {
+      background: white;
+      padding: 36px 32px;
+      border-left: 3px solid var(--teal-mid);
+    }
+
+    .checklist-block h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .checklist-block ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .checklist-block ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(26,26,46,0.07);
+      font-size: 14px;
+      line-height: 1.5;
+      color: #505060;
+    }
+    .checklist-block ul li:last-child { border-bottom: none; }
+
+    .check-box {
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      border: 1.5px solid rgba(42,138,122,0.4);
+      margin-top: 1px;
+    }
+
+    .know-before-cta {
+      margin-top: 48px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ─── PILLARS ─── */
+    .pillars {
+      background: var(--teal);
+      padding: 110px 64px;
+    }
+
+    .pillars-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+
+    .pillars-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4.5vw, 48px);
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 14px;
+    }
+
+    .pillars-header p {
+      color: rgba(240,237,230,0.6);
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .pillars-grid {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+    }
+
+    @media (max-width:760px) {
+      .pillars-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width:480px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+    }
+
+    .pillar {
+      padding: 40px 28px;
+      background: rgba(255,255,255,0.06);
+      border-top: 2px solid;
+    }
+
+    .pillar-num {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(240,237,230,0.4);
+      margin-bottom: 16px;
+    }
+
+    .pillar h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    .pillar p {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: rgba(240,237,230,0.55);
+    }
+
+    /* ─── LEGISLATION SECTION ─── */
+    .legislation {
+      background: var(--warm-white);
+      padding: 110px 64px;
+    }
+
+    .legislation-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 5fr 4fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    @media (max-width:700px) {
+      .legislation-inner { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    .legislation-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 28px;
+      line-height: 1.15;
+    }
+
+    .legislation-text p {
+      font-size: 15.5px;
+      line-height: 1.9;
+      color: #555;
+      margin-bottom: 18px;
+    }
+
+    .legislation-actions {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--warm-white);
+      border: 1px solid rgba(26,26,46,0.12);
+      padding: 16px 20px;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+    .action-btn:hover {
+      border-color: var(--teal-mid);
+      background: white;
+    }
+
+    .action-btn-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--teal-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .action-btn-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .action-btn-text span {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .legislation-quote {
+      background: var(--teal-deep);
+      padding: 44px 36px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .legislation-quote blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+
+    .legislation-quote cite {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    /* ─── FOUNDER ─── */
+    .founder {
+      background: var(--ink);
+      padding: 110px 64px;
+    }
+
+    .founder-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .founder h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.2;
+      margin-bottom: 28px;
+    }
+
+    .founder p {
+      font-size: 16px;
+      line-height: 1.9;
+      color: rgba(240,237,230,0.55);
+      margin-bottom: 20px;
+    }
+
+    .founder a {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(200,150,74,0.3);
+      padding-bottom: 3px;
+    }
+
+    /* ─── DONATE/PARTNER CTA ─── */
+    .cta-bar {
+      background: var(--red);
+      padding: 80px 64px;
+      text-align: center;
+    }
+
+    .cta-bar h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 300;
+      color: white;
+      margin-bottom: 18px;
+    }
+
+    .cta-bar p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.75);
+      max-width: 480px;
+      margin: 0 auto 40px;
+      line-height: 1.75;
+    }
+
+    .cta-bar-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--red);
+      padding: 14px 40px;
+      font-size: 12px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .btn-white:hover { opacity: 0.9; }
+
+    .btn-ghost-white {
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: white;
+      padding: 14px 40px;
+      font-size: 12px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-ghost-white:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+    /* ─── ECOSYSTEM ─── */
+    .ecosystem {
+      background: var(--teal-deep);
+      padding: 72px 64px;
+      text-align: center;
+    }
+
+    .ecosystem p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-style: italic;
+      color: rgba(240,237,230,0.5);
+      margin-bottom: 28px;
+    }
+
+    .eco-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 20px;
+    }
+
+    .eco-links a {
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(200,150,74,0.25);
+      padding-bottom: 1px;
+      transition: border-color 0.2s;
+    }
+    .eco-links a:hover { border-color: var(--gold-light); }
+    .eco-sep { color: rgba(240,237,230,0.2); font-size:17px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--night);
+      padding: 48px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      color: var(--gold);
+    }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: rgba(240,237,230,0.3);
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(240,237,230,0.18);
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="https://dementiadeservesbetter.com" class="nav-brand">Dementia Deserves <span>Better</span></a>
+  <div class="nav-links">
+    <a href="#tools">Tools</a>
+    <a href="#know-before">Know Before You Admit</a>
+    <a href="#take-action">Take Action</a>
+    <a href="#" class="nav-cta">Donate</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">dementiadeservesbetter.org — Advocacy &amp; Action</div>
+    <h1 class="hero-headline">
+      The system is not designed<br>
+      to protect your loved one.<br>
+      <strong>We're building the tools<br>to change that.</strong>
+    </h1>
+    <p class="hero-sub">Every family navigating dementia care encounters a system that moves fast, asks little, and tells less. The paperwork doesn't always match the person. The diagnosis often never comes. The rights exist — but only if you know to ask for them. This is the organizing infrastructure for everyone who has decided that is not acceptable.</p>
+    <div class="hero-actions">
+      <a href="#know-before" class="btn-primary">Get the advocacy toolkit</a>
+      <a href="#origin" class="btn-ghost">Read the founding story</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOUNDING FACT ═══ -->
+<div class="fact-band">
+  <div class="fact-band-inner">
+    <p>"The only time the word dementia appeared in my father's entire care record was on his death certificate."</p>
+    <div class="fact-band-source">Penny Wrenn · Founder · The Curtis Wrenn Foundation</div>
+  </div>
+</div>
+
+<!-- ═══ ORIGIN ═══ -->
+<section class="origin" id="origin">
+  <div class="origin-inner">
+    <div class="origin-text">
+      <h2>How we got here — and why it matters.</h2>
+      <p>Penny Wrenn's father woke up in a nursing home not knowing how he got there. He had fallen. He asked for a copy of his own records. He was denied. He had never been formally declared legally incompetent — no court had ruled, no guardianship had been established, no formal process had removed his legal standing. He was a man whose rights were intact, asking for his own file, and the system said no. His daughter was calling from outside, watching this happen, with no official standing to intervene.</p>
+      <p>His care records documented cognitive decline in nurses' notes and behavioral observations. Memory care was being sold to the family as a service. But <strong>no physician ever attached a clinical dementia diagnosis</strong> that would have triggered a care protocol, a rights review, or a legal safeguard.</p>
+      <p>He died on September 9, 2021. On his death certificate: dementia. For the first and only time in any official record.</p>
+      <p>That is not one family's tragedy. That is a design failure — replicable, predictable, and preventable. It is happening to families right now. Dementia Deserves Better exists to document it, organize it, and push it back into the system as evidence for change.</p>
+      <a href="https://pennys.dad" class="origin-link">Read the full founding essay at pennys.dad →</a>
+    </div>
+
+    <div class="origin-stats">
+      <div class="stat-block">
+        <div class="stat-number">6.9M</div>
+        <div class="stat-label">Americans living with Alzheimer's dementia</div>
+        <div class="stat-desc">Most are not in a facility. Most are being managed by families with no institutional standing and no shared protocol.</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-number">~50%</div>
+        <div class="stat-label">of dementia cases go undiagnosed</div>
+        <div class="stat-desc">Cognitive decline documented informally without triggering the clinical diagnosis that protects patient rights.</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-number">$360B</div>
+        <div class="stat-label">annual cost of dementia care in the U.S.</div>
+        <div class="stat-desc">The system generates this revenue. It does not consistently generate the diagnosis that protects the people paying for it.</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-number">2024</div>
+        <div class="stat-label">CMS GUIDE Model launched — 8-year federal initiative</div>
+        <div class="stat-desc">First major federal investment in dementia care navigation. Most families have never heard of it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TOOLS ═══ -->
+<section class="tools-section" id="tools">
+  <div class="tools-header">
+    <h2>The tools families need<br>and the system never gave them.</h2>
+    <p>Everything Penny Wrenn learned about dementia care — the patient's bill of rights, what a clinical diagnosis actually requires, how proxy decisions are supposed to work — she learned by reading paperwork at midnight. This knowledge should not be hard to find.</p>
+  </div>
+  <div class="tools-grid">
+
+    <div class="tool-card">
+      <div class="tool-icon" style="background:rgba(200,150,74,0.15);">📋</div>
+      <h3>Before You Admit</h3>
+      <p>The documents every family needs before a loved one enters a memory care facility. What to request, what to verify, what to refuse to sign without answers.</p>
+      <a href="#know-before" class="tool-download">Get the checklist →</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon" style="background:rgba(42,138,122,0.15);">⚖️</div>
+      <h3>Know Your Rights</h3>
+      <p>Plain-language guide to patient rights in a dementia situation — what your loved one has the legal right to know, what you have the right to ask for, and how to ask for it.</p>
+      <a href="#" class="tool-download">Download the guide →</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon" style="background:rgba(184,64,64,0.15);">✉️</div>
+      <h3>Letter Templates</h3>
+      <p>Advocacy letters to nursing home directors, insurance companies, and legislators. Based on actual rights gaps documented in real care situations.</p>
+      <a href="#" class="tool-download">Access templates →</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon" style="background:rgba(200,150,74,0.15);">❓</div>
+      <h3>Questions to Ask</h3>
+      <p>Before you sign anything. Before a loved one is admitted. Before a proxy decision is made without you. The questions the brochure never answers.</p>
+      <a href="#" class="tool-download">Get the question list →</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon" style="background:rgba(42,138,122,0.15);">📢</div>
+      <h3>Advocacy Talking Points</h3>
+      <p>For conversations with legislators, facility administrators, insurance representatives, and regulatory bodies. The specific language that opens doors.</p>
+      <a href="#" class="tool-download">Download talking points →</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon" style="background:rgba(184,64,64,0.15);">🗺️</div>
+      <h3>Petition Builder</h3>
+      <p>"What happened to my family should not be legal." A framework for documenting care failures and converting them into legislative asks with teeth.</p>
+      <a href="#" class="tool-download">Start a petition →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ KNOW BEFORE YOU ADMIT ═══ -->
+<section class="know-before" id="know-before">
+  <div class="know-before-inner">
+    <div class="kicker">Featured Resource</div>
+    <h2>Know Before You Admit.</h2>
+    <p>Before a loved one enters memory care — before the emergency, before the fall, before the paperwork that says what you wish you'd said earlier — these are the things every family needs to verify. Most families never ask. The system counts on that.</p>
+
+    <div class="checklist-grid">
+
+      <div class="checklist-block">
+        <h3>Clinical Documentation</h3>
+        <ul>
+          <li><span class="check-box"></span>Ask for a copy of the physician's clinical dementia diagnosis — not a nurse's note, a physician's order.</li>
+          <li><span class="check-box"></span>Verify that the care plan references the clinical diagnosis specifically.</li>
+          <li><span class="check-box"></span>Request the full patient records before any transfer of care is finalized.</li>
+          <li><span class="check-box"></span>Ask whether memory care is being offered as a medical recommendation or a facility service tier.</li>
+          <li><span class="check-box"></span>Confirm who the attending physician is and when they last assessed the patient.</li>
+        </ul>
+      </div>
+
+      <div class="checklist-block">
+        <h3>Legal Protections</h3>
+        <ul>
+          <li><span class="check-box"></span>Ask who holds healthcare proxy — and get the documentation in writing before any procedure.</li>
+          <li><span class="check-box"></span>Ask whether any power of attorney, proxy designation, or financial arrangement has been made on behalf of your loved one — and get the documentation. These can be put in place without a formal court process and without notifying other family members.</li>
+          <li><span class="check-box"></span>Request a copy of the Patient Bill of Rights and ask facility staff to walk you through it.</li>
+          <li><span class="check-box"></span>Do not sign a financial arbitration clause without having it reviewed by an attorney.</li>
+          <li><span class="check-box"></span>Confirm which decisions the facility can make without the proxy's consent.</li>
+        </ul>
+      </div>
+
+      <div class="checklist-block">
+        <h3>Family Communication</h3>
+        <ul>
+          <li><span class="check-box"></span>Establish a protocol for how and when the facility will contact each named family member.</li>
+          <li><span class="check-box"></span>Ask who family members can call when they have questions — and when that person is available.</li>
+          <li><span class="check-box"></span>Request that care updates be shared in writing, not only by phone.</li>
+          <li><span class="check-box"></span>Establish a shared family record of who has been told what and when.</li>
+        </ul>
+      </div>
+
+      <div class="checklist-block">
+        <h3>Before You Sign</h3>
+        <ul>
+          <li><span class="check-box"></span>Do not sign admission paperwork in the same day as a crisis or emergency transfer.</li>
+          <li><span class="check-box"></span>Ask for 48 hours to review any documents you are being asked to sign.</li>
+          <li><span class="check-box"></span>Have someone outside the immediate situation review the admission contract.</li>
+          <li><span class="check-box"></span>Ask what the process is for disputing a care decision or lodging a complaint.</li>
+          <li><span class="check-box"></span>Confirm in writing what services are included in the base rate vs. what is billed separately.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="know-before-cta">
+      <a href="#" class="btn-primary">Download the full checklist (PDF)</a>
+      <a href="#" class="btn-ghost" style="border-color:rgba(26,26,46,0.3); color:var(--teal-mid);">Share with a family in crisis</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PILLARS ═══ -->
+<section class="pillars">
+  <div class="pillars-header">
+    <h2>Four pillars of organized advocacy.</h2>
+    <p>Righteous indignation is the beginning. Organized infrastructure is what changes systems.</p>
+  </div>
+  <div class="pillars-grid">
+    <div class="pillar" style="border-color:#c8964a">
+      <div class="pillar-num">01</div>
+      <h3>Know Your Rights</h3>
+      <p>The legal protections that exist for patients and families in dementia care — and how to invoke them when the system doesn't volunteer them.</p>
+    </div>
+    <div class="pillar" style="border-color:#2a8a7a">
+      <div class="pillar-num">02</div>
+      <h3>Share Your Story</h3>
+      <p>Individual experiences are the evidence base for systemic change. This is where your story becomes someone else's protection.</p>
+    </div>
+    <div class="pillar" style="border-color:#b84040">
+      <div class="pillar-num">03</div>
+      <h3>Advocate for Change</h3>
+      <p>From legislative letters to facility accountability — the tools and frameworks for converting documentation into pressure.</p>
+    </div>
+    <div class="pillar" style="border-color:#ddb870">
+      <div class="pillar-num">04</div>
+      <h3>Find Your People</h3>
+      <p>The person who is three years into this. The person who just started. The one who lost someone and now knows what no pamphlet covers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LEGISLATION / TAKE ACTION ═══ -->
+<section class="legislation" id="take-action">
+  <div class="legislation-inner">
+    <div class="legislation-text">
+      <h2>The law is on your side.<br>Most families don't know that.</h2>
+      <p>The federal CMS GUIDE Model, launched July 2024, represents the first major federal investment in dementia care navigation — an eight-year initiative designed to close the gap between what families experience and what the system is required to provide. Most families have never heard of it. Most facilities are not proactively explaining it.</p>
+      <p>The Patient's Bill of Rights in long-term care facilities is federal law. The right to receive information about one's own care. The right to know who holds proxy authority. The right to refuse treatment. The right to file a grievance without retaliation. These protections exist. They are not always honored.</p>
+      <p>Dementia Deserves Better gives families the language to invoke what they are already owed — and the organizing tools to hold facilities and legislators accountable when those protections fail.</p>
+
+      <div class="legislation-actions">
+        <a href="#" class="action-btn">
+          <div class="action-btn-icon">📜</div>
+          <div class="action-btn-text">
+            <strong>Write to Your Legislator</strong>
+            <span>Template letter · CMS GUIDE Model, patient rights, clinical diagnosis requirements</span>
+          </div>
+        </a>
+        <a href="#" class="action-btn">
+          <div class="action-btn-icon">🏛️</div>
+          <div class="action-btn-text">
+            <strong>File a Facility Complaint</strong>
+            <span>Step-by-step guide to state and federal regulatory channels</span>
+          </div>
+        </a>
+        <a href="#" class="action-btn">
+          <div class="action-btn-icon">📖</div>
+          <div class="action-btn-text">
+            <strong>Know the CMS GUIDE Model</strong>
+            <span>What it requires · What families can ask for · What facilities must provide</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="legislation-quote">
+      <blockquote>"The system was not built to protect the person in the facility. It was built to manage them. Every family in this network is here to close the distance between those two things."</blockquote>
+      <cite>Penny Wrenn · Dementia Deserves Better</cite>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ FOUNDER ═══ -->
+<section class="founder">
+  <div class="founder-inner">
+    <h2>Built by the daughter<br>who was standing in the hallway.</h2>
+    <p>Penny Wrenn is a journalist, media strategist, and 20-year practitioner of AI-assisted writing. She was not her father's primary caregiver. She was his daughter — involved, present, observing, and without official standing. She was the Supplemental. The one calling every Sunday and noticing things nobody was writing down.</p>
+    <p>What she saw in her father's care records, and the years of research she did to understand what she was seeing, are the foundation of this platform. Dementia Deserves Better is not built from a clinical credential. It is built from a journalist's instinct for documentation and a daughter's refusal to accept what the system called normal.</p>
+    <a href="https://pennys.dad">Read the founding essay · pennys.dad →</a>
+  </div>
+</section>
+
+<!-- ═══ DONATE / PARTNER CTA ═══ -->
+<section class="cta-bar">
+  <h2>Fund the infrastructure families need.</h2>
+  <p>The tools here are free. Building the platform that makes them findable, scalable, and effective requires support. Every contribution funds advocacy resources that families need and the system will not provide.</p>
+  <div class="cta-bar-btns">
+    <a href="#" class="btn-white">Donate</a>
+    <a href="https://dementia.partners" class="btn-ghost-white">Become a partner</a>
+  </div>
+</section>
+
+<!-- ═══ ECOSYSTEM ═══ -->
+<section class="ecosystem">
+  <p>Part of the Dementia Deserves Better ecosystem</p>
+  <div class="eco-links">
+    <a href="https://dementiadeservesbetter.com">dementiadeservesbetter.com</a>
+    <span class="eco-sep">·</span>
+    <a href="https://pennys.dad">pennys.dad</a>
+    <span class="eco-sep">·</span>
+    <a href="https://dementia.chat">dementia.chat</a>
+    <span class="eco-sep">·</span>
+    <a href="https://dementiadeservesbetter.healthcare">dementiadeservesbetter.healthcare</a>
+    <span class="eco-sep">·</span>
+    <a href="https://dementiacare.network">dementiacare.network</a>
+    <span class="eco-sep">·</span>
+    <a href="https://dementia.partners">dementia.partners</a>
+    <span class="eco-sep">·</span>
+    <a href="https://dementia.exchange">dementia.exchange</a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-brand">dementiadeservesbetter.org</div>
+  <div class="footer-tagline">advocacy · accountability · change</div>
+  <div class="footer-copy">© 2026 The Curtis Wrenn Foundation · Penny Wrenn · mind, movement, mission</div>
+</footer>
+
+</body>
+</html>
